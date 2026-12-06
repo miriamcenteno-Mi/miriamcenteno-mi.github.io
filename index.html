@@ -5913,8 +5913,8 @@ html[data-view="ux"] #s6b .fch-more a:hover{color:#fff}
     t.appendChild(s); if(i==4){var b=document.createElement('i');b.className='cv-br';t.appendChild(b);}});
   var WIG=[{transform:'translateY(var(--y)) rotate(var(--r))'},{transform:'translateY(calc(var(--y) - .05em)) rotate(calc(var(--r) * 1.4)) scale(1.04)'}];
   cv.querySelectorAll('h1 span').forEach(function(el){
-    el.addEventListener('mouseenter',function(){if(!el.classList.contains('done'))return;el.getAnimations().forEach(function(a){a.cancel();});el.animate(WIG,{duration:500,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});});
-    el.addEventListener('mouseleave',function(){if(!el.classList.contains('done'))return;var cur=getComputedStyle(el).transform;el.getAnimations().forEach(function(a){a.cancel();});var base=getComputedStyle(el).transform;el.animate([{transform:cur},{transform:base}],{duration:1400,easing:'cubic-bezier(.22,.7,.25,1)'});});
+    el.addEventListener('mouseenter',function(){if(!el.classList.contains('done')||cv.classList.contains('zoom'))return;el.getAnimations().forEach(function(a){a.cancel();});el.animate(WIG,{duration:500,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});});
+    el.addEventListener('mouseleave',function(){if(!el.classList.contains('done')||cv.classList.contains('zoom'))return;var cur=getComputedStyle(el).transform;el.getAnimations().forEach(function(a){a.cancel();});var base=getComputedStyle(el).transform;el.animate([{transform:cur},{transform:base}],{duration:1400,easing:'cubic-bezier(.22,.7,.25,1)'});});
   });
   var dsk=document.getElementById('dsk'),chip=document.getElementById('dskchip');
   var mi=document.getElementById('mi'),mm=document.getElementById('miau');
@@ -6148,7 +6148,7 @@ setTimeout(function(){g.querySelectorAll('.skcard').forEach(function(c){c.tabInd
 #sglang button:focus-visible{outline:3px solid #b5492d;outline-offset:2px}
 @media (min-aspect-ratio:9/10){#sglang{top:14px;right:calc(clamp(16px,4vw,60px) + 165px)}}
 html[lang="en"][data-view] body::after{content:'Portfolio\A ’26 Edition'!important}
-@media (max-aspect-ratio:9/10){html body #dskchip,html body #sglang{position:absolute!important}}
+@media (max-width:1060px){html body #dskchip,html body #sglang{position:absolute!important}}
 
 @media (max-aspect-ratio:9/10){#dsk #dhead .dh-l p{max-width:calc(100vw - 44px)!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4!important}html body #dsk #dscene2{width:80%!important;margin:18px auto 0!important}#dsk #dhead{padding-top:38px!important}html:has(#dsk.on) #sglang{height:42px;top:max(10px,env(safe-area-inset-top,0px))}html:has(#dsk.on) #sglang button{height:32px;min-width:44px}}
 html[lang="en"] #cvt span:nth-of-type(5){display:none}
@@ -6239,7 +6239,7 @@ html body #sglang .sgacc-t,html:has(#dsk.on) body #sglang .sgacc-t{height:36px!i
 html body #sglang,html:has(#dsk.on) body #sglang{top:max(14px,env(safe-area-inset-top,0px))!important}
 html[data-view="contact"] #s7 .ctabs{bottom:-24px!important;z-index:0!important}
 html[data-view="contact"] #s7 .ctabs i{height:24px!important;border-radius:0 0 10px 10px!important}
-@media (max-aspect-ratio:9/10){
+@media (max-width:1060px){
 html body #secnav{width:calc(100vw - 24px)!important;max-width:520px;justify-content:stretch!important;gap:0!important}
 html body #secnav button{flex:1 1 0!important;min-width:0;text-align:center;justify-content:center;padding:12px 2px!important;letter-spacing:.05em!important;font-size:13px!important}
 }
@@ -6261,23 +6261,23 @@ html body .fch-more a{padding:10px 16px!important;font-size:13px!important}
 <style id="sgunite">
 html body #dskchip,html body #dskchip:hover{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 4px!important;color:#782c16!important;height:36px!important}
 html body #dskchip:hover{text-decoration:underline;text-decoration-color:#d9533f;text-decoration-thickness:2px;text-underline-offset:6px}
-@media (max-aspect-ratio:9/10){html body #dskchip,html body #dskchip:hover{color:#f7e5ce!important}}
+@media (max-width:1060px){html body #dskchip,html body #dskchip:hover{color:#f7e5ce!important}}
 html body #sglang .sgacc-t,html:has(#dsk.on) body #sglang .sgacc-t{background:transparent!important;border:0!important;border-radius:0!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0 4px!important;height:36px!important;color:#f7e5ce}
 html body #secnav #sglang{position:relative!important;top:auto!important;right:auto!important;display:flex!important;align-items:center;flex:0 0 auto;margin:0 0 0 4px;padding-left:6px}
 html body #secnav #sglang::before{content:"";width:1px;height:18px;background:rgba(120,44,22,.35);margin-right:6px}
 html body #secnav #sglang .sgacc-t,html:has(#dsk.on) body #secnav #sglang .sgacc-t{color:#782c16!important;font-size:13px!important;letter-spacing:.08em!important;height:auto!important;padding:12px 4px!important;border-bottom:3px solid transparent!important}
 html body #secnav #sglang .sgacc-l{top:auto;bottom:calc(100% + 8px);right:0;z-index:5}
-@media (min-aspect-ratio:9/10){html body #secnav #sglang .sgacc-l{bottom:auto;top:calc(100% + 8px)}}
+@media (min-width:1061px){html body #secnav #sglang .sgacc-l{bottom:auto;top:calc(100% + 8px)}}
 html body #secnav #sglang button{flex:none!important}
 html body #secnav #sglang .sgacc-l button{height:32px!important;width:100%!important;padding:0 4px 0 calc(4px + .14em)!important;border:0!important;letter-spacing:.14em!important;font-size:13px!important;color:#782c16!important}
 html body #secnav #sglang .sgacc-l button[aria-pressed="true"]{color:#f7e5ce!important}
-@media (min-aspect-ratio:9/10){
+@media (min-width:1061px){
 html[data-view] body::after{font:700 13px/1.45 'Barlow Semi Condensed','Arial Narrow',sans-serif!important;letter-spacing:.14em!important;top:18px!important;margin-right:-.14em!important;opacity:.85!important}
 html body #dskchip,html body #dskchip:hover{font-size:15px!important;height:46px!important;letter-spacing:.12em!important}
 html body #dskchip svg{width:18px;height:18px}
 html body #secnav #sglang .sgacc-t,html:has(#dsk.on) body #secnav #sglang .sgacc-t{font-size:15px!important;letter-spacing:.12em!important}
 }
-@media (max-aspect-ratio:9/10){
+@media (max-width:1060px){
 html body #secnav{width:calc(100vw - 16px)!important}
 html body #secnav>button{letter-spacing:.03em!important;font-size:12.5px!important}
 }
@@ -6400,6 +6400,10 @@ html[data-view="contact"] #s7 .ctabs i:nth-child(5){--c:#ecc6a2!important}
     s.appendChild(g);layout();
     buildTab(s,nb,bb,vb);
     sync();
+    var lastK=0;(function tick(){try{var m=g.getScreenCTM();if(m){var kk=Math.round(Math.hypot(m.a,m.b)*1000);if(kk&&kk!==lastK){lastK=kk;layout();if(window.__sgfit)window.__sgfit()}}}catch(e){}requestAnimationFrame(tick)})();
+    var raf=0,refit=function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){layout();if(window.__sgfit)window.__sgfit()})};
+    addEventListener('resize',refit);if(window.visualViewport)visualViewport.addEventListener('resize',refit);
+    if(window.ResizeObserver)new ResizeObserver(refit).observe(s);
   }
   function buildTab(s,nb,bb,vb){
     if(s.querySelector('#sgtab'))return;
@@ -6433,14 +6437,16 @@ html[data-view="contact"] #s7 .ctabs i:nth-child(5){--c:#ecc6a2!important}
 })();
 </script>
 <style id="sgmobenv">
-@media (max-aspect-ratio:9/10){
+@media (max-width:1060px){
 html body #dskchip,html body #dskchip:hover{background:#f7e5ce!important;border:2px solid #782c16!important;border-radius:12px!important;color:#782c16!important;padding:0 14px 0 12px!important;height:36px!important;box-sizing:border-box!important;text-decoration:none!important}
+}
+@media (max-width:1060px){
 html body #sglang#sglang .sgacc-t,html:has(#dsk.on) body #sglang#sglang .sgacc-t{background:#f7e5ce!important;border:2px solid #782c16!important;border-radius:12px!important;color:#782c16!important;width:64px!important;min-width:64px!important;max-width:64px!important;height:36px!important;padding:0 0 0 .14em!important;box-sizing:border-box!important}
 }
 </style>
 <script id="sgunitejs">
 (function(){var chip=document.getElementById('dskchip'),nav=document.getElementById('secnav'),box=document.getElementById('sglang');if(!chip||!nav||!box)return;
-var mq=window.matchMedia('(min-aspect-ratio:9/10)');
+var mq=window.matchMedia('(min-width:1061px)');
 function place(){var on=chip.classList.contains('on')&&mq.matches;if(on&&box.parentNode!==nav)nav.appendChild(box);else if(!on&&box.parentNode!==document.body)document.body.appendChild(box)}
 new MutationObserver(place).observe(chip,{attributes:true,attributeFilter:['class']});
 if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);
@@ -6484,10 +6490,24 @@ place();})();
     if(window.__sgscrapfit)window.__sgscrapfit();
     if(window.__sgfit)window.__sgfit();
   }
+  var lk=0;(function tick(){var t=document.querySelector('#sgtab text');if(t){var f=Math.round(k(t)*1000);if(f&&f!==lk){lk=f;apply()}}requestAnimationFrame(tick)})();
   addEventListener('resize',apply);
   [800,1800,3500,6500].forEach(function(ms){setTimeout(apply,ms)});
   new MutationObserver(function(){setTimeout(apply,150)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   var iv=setInterval(function(){var s=document.getElementById('dscene');if(s&&s.querySelector('#sgtab')&&s.getBoundingClientRect().width>0){apply();setTimeout(apply,600);clearInterval(iv)}},400);
 })();
 </script>
+<style id="sgdeskhead">
+@media (max-width:1060px){html body>#sglang#sglang{right:max(14px,env(safe-area-inset-right,0px))!important;top:max(14px,env(safe-area-inset-top,0px))!important}}
+@media (max-width:1060px){html body #secnav{width:min(calc(100vw - 16px),460px)!important;max-width:460px!important;left:50%!important;right:auto!important;translate:-50% 0!important;justify-content:space-between!important}}
+@media (min-width:1061px){html body #secnav{left:50%!important;translate:-50% 0!important}}
+@media (max-width:1060px){html[data-view] body::after{display:none!important}}
+@media (min-aspect-ratio:9/10){
+html body #dsk #dhead p{font-size:clamp(16px,1.5vw,24px)!important;letter-spacing:.06em!important}
+html body #dsk #dhead .dh-r span{font-size:clamp(14px,1.05vw,17px)!important;letter-spacing:.16em!important;font-weight:600}
+}
+@media (max-aspect-ratio:9/10) and (min-width:701px){
+html:has(#dsk.on) #dsk #dhead .dh-r{right:92px!important}
+}
+</style>
 </body></html>
